@@ -1,0 +1,14 @@
+DESCRIPTION >
+    Peticiones a la FastAPI de usuarios (eventos de prueba de send_events.py).
+
+SCHEMA >
+    `timestamp` DateTime64(3) `json:$.timestamp`,
+    `method` LowCardinality(String) `json:$.method`,
+    `path` LowCardinality(String) `json:$.path`,
+    `user_id` UInt16 `json:$.user_id`,
+    `status_code` UInt16 `json:$.status_code`,
+    `duration_ms` Float32 `json:$.duration_ms`
+
+ENGINE "MergeTree"
+ENGINE_PARTITION_KEY "toYYYYMM(timestamp)"
+ENGINE_SORTING_KEY "timestamp, path"
